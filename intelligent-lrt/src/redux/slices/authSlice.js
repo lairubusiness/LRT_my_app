@@ -1,25 +1,34 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { mockAPI } from '../../services/api';
 
 // Async thunk for Google Sign-In
 export const googleSignIn = createAsyncThunk(
   'auth/googleSignIn',
   async (userData, { rejectWithValue }) => {
     try {
-      // In a real app, we would send the tokenId to our backend
-      // Here we're using our mock API for development
-      const response = await mockAPI.login({ email: userData.email });
+      console.log('Processing Google Sign-In for:', userData.email);
       
-      // Store token in local storage or secure storage for mobile
-      // localStorage.setItem('auth_token', response.data.token);
+      // Generate a unique token for this session
+      const token = `google_${userData.id}_${Date.now()}`;
+      
+      // User data already contains the role from googleAuth.js
+      // But we can override or validate it here if needed
+      const role = userData.role || 'user';
+      
+      console.log(`✅ Google Sign-In successful - Role: ${role}`);
       
       return {
-        user: userData,
-        role: response.data.role,
-        token: response.data.token
+        user: {
+          id: userData.id,
+          name: userData.name,
+          email: userData.email,
+          picture: userData.picture,
+        },
+        role: role,
+        token: token
       };
     } catch (error) {
-      return rejectWithValue(error.response?.data?.message || error.message);
+      console.error('❌ Google Sign-In error:', error);
+      return rejectWithValue(error.message || 'Failed to sign in with Google');
     }
   }
 );

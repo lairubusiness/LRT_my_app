@@ -60,6 +60,10 @@ const BookTicketScreen = ({ route, navigation }) => {
     setLoading(true);
     try {
       const apiUrl = await getApiBaseUrl();
+      
+      // Determine payment status based on payment method
+      const paymentStatus = (paymentMethod === 'card' || paymentMethod === 'mobile') ? 'Paid' : 'Pending';
+      
       const bookingData = {
         userId: user.id,
         trainId: train.id,
@@ -73,7 +77,8 @@ const BookTicketScreen = ({ route, navigation }) => {
         passengerDetails,
         numberOfSeats: selectedSeats,
         totalAmount: calculateTotal(),
-        paymentMethod
+        paymentMethod,
+        paymentStatus
       };
 
       const response = await fetch(`${apiUrl}/api/book`, {
@@ -87,13 +92,68 @@ const BookTicketScreen = ({ route, navigation }) => {
       if (response.ok) {
         const result = await response.json();
         console.log('✅ Booking successful:', result);
+        
+        // Different messages based on payment method
+        let alertTitle = 'Booking Successful!';
+        let alertMessage = '';
+        
+        const paymentMethodName = paymentMethod === 'card' ? 'Credit/Debit Card' : 
+                                  paymentMethod === 'mobile' ? 'Mobile Payment' : 
+                                  'Cash at Station';
+        
+        if (paymentMethod === 'cash') {
+          alertMessage = `Your ticket has been booked successfully!
+
+TICKET DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━
+Ticket ID: ${result.ticketId}
+
+Train: ${train.trainName}
+Route: ${train.from} → ${train.to}
+Date: ${date}
+Time: ${train.departureTime} - ${train.arrivalTime}
+
+Passenger: ${passengerDetails.name}
+Seats: ${selectedSeats}
+
+Amount: Rs. ${calculateTotal()}
+Payment: ${paymentMethodName}
+
+⚠️ PAYMENT STATUS: PENDING
+
+━━━━━━━━━━━━━━━━━━━━━━
+Please proceed to the station and complete your payment to collect your ticket.`;
+        } else {
+          alertMessage = `Your ticket has been booked successfully!
+
+TICKET DETAILS:
+━━━━━━━━━━━━━━━━━━━━━━
+Ticket ID: ${result.ticketId}
+
+Train: ${train.trainName}
+Route: ${train.from} → ${train.to}
+Date: ${date}
+Time: ${train.departureTime} - ${train.arrivalTime}
+
+Passenger: ${passengerDetails.name}
+Seats: ${selectedSeats}
+
+Amount: Rs. ${calculateTotal()}
+Payment: ${paymentMethodName}
+
+✅ PAYMENT STATUS: PAID
+
+━━━━━━━━━━━━━━━━━━━━━━
+Payment successful! Your ticket is ready.`;
+        }
+        
         Alert.alert(
-          'Booking Successful!',
-          `Your ticket has been booked successfully.\nTicket ID: ${result.ticketId}\nAmount: Rs. ${calculateTotal()}`,
+          alertTitle,
+          alertMessage,
           [
             {
               text: 'View Ticket',
-              onPress: () => navigation.navigate('UserTicketScreen')
+              onPress: () => navigation.navigate('Tickets')
             },
             {
               text: 'OK',
@@ -254,6 +314,7 @@ const BookTicketScreen = ({ route, navigation }) => {
                 key={preference}
                 style={[
                   styles.preferenceChip,
+                  { backgroundColor: colors.background },
                   passengerDetails.seatPreference === preference && { backgroundColor: colors.primary }
                 ]}
                 onPress={() => setPassengerDetails({...passengerDetails, seatPreference: preference})}

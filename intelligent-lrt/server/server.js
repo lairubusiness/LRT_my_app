@@ -126,6 +126,8 @@ const trainNoticeRoutes = require('./routes/trainNoticeRoutes');
 const routeRoutes = require('./routes/routeRoutes');
 const bookingRoutes = require('./routes/trains'); // New booking routes
 const stationRoutes = require('./routes/stations'); // New station routes
+const chatbotRoutes = require('./routes/chatbotRoutes'); // Chatbot routes
+const ticketRoutes = require('./routes/ticketRoutes'); // Ticket routes for admin
 
 app.use('/api/trains', trainRoutes);
 app.use('/api/notices', noticeRoutes);
@@ -133,5 +135,7 @@ app.use('/api/notices', trainNoticeRoutes); // New routes for train notices and 
 app.use('/api/routes', routeRoutes); // New routes for schedule management
 app.use('/api', bookingRoutes); // New booking and ticket routes
 app.use('/api', stationRoutes); // New station routes
+app.use('/api/chatbot', chatbotRoutes); // Chatbot routes
+app.use('/api/tickets', ticketRoutes); // Ticket routes for admin dashboard
 
 // Server is started in the startServer function after MongoDB connection is established

@@ -34,8 +34,6 @@ const NoticeManagementScreen = () => {
   const noticeTypes = [
     'General',
     'Special',
-    'Delay',
-    'Cancellation',
     'Maintenance',
     'Emergency'
   ];
@@ -187,10 +185,6 @@ const NoticeManagementScreen = () => {
     switch (type) {
       case 'Special':
         return 'megaphone';
-      case 'Delay':
-        return 'time';
-      case 'Cancellation':
-        return 'close-circle';
       case 'Maintenance':
         return 'construct';
       case 'Emergency':
@@ -204,10 +198,6 @@ const NoticeManagementScreen = () => {
     switch (type) {
       case 'Special':
         return '#2196F3';
-      case 'Delay':
-        return '#FF9800';
-      case 'Cancellation':
-        return '#F44336';
       case 'Maintenance':
         return '#9C27B0';
       case 'Emergency':
@@ -299,14 +289,6 @@ const NoticeManagementScreen = () => {
           </Text>
           <Text style={[styles.statLabel, { color: colors.text }]}>
             Total Notices
-          </Text>
-        </View>
-        <View style={[styles.statCard, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.statNumber, { color: '#FF9800' }]}>
-            {notices.filter(n => n.type === 'Delay').length}
-          </Text>
-          <Text style={[styles.statLabel, { color: colors.text }]}>
-            Delays
           </Text>
         </View>
         <View style={[styles.statCard, { backgroundColor: colors.surface }]}>

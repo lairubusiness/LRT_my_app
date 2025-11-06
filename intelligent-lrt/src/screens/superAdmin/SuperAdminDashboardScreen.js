@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'rea
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 
-const SuperAdminDashboardScreen = () => {
+const SuperAdminDashboardScreen = ({ navigation }) => {
   const { colors } = useTheme();
 
   const dashboardItems = [
@@ -58,8 +58,8 @@ const SuperAdminDashboardScreen = () => {
               if (item.disabled) {
                 Alert.alert('Coming Soon', `${item.title} will be available soon!`);
               } else {
-                // Navigation will be handled by the tab navigator
-                console.log(`Navigate to ${item.screen}`);
+                // Navigate to the respective screen
+                navigation.navigate(item.screen);
               }
             }}
           >

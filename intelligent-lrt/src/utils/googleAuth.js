@@ -23,9 +23,10 @@ console.log('Environment:', {
  * @returns {Array} Array containing request, response, and promptAsync function
  */
 export const useGoogleAuth = () => {
-  // FORCE the exact Expo proxy URL that's whitelisted in Google Cloud Console
-  const redirectUri = 'https://auth.expo.io/@anonymous/intelligent-lrt-management';
-  console.log('Hardcoded redirect URI:', redirectUri);
+  // Use the correct Expo owner from app.json (owner: "jp-69")
+  // This MUST match what's in Google Cloud Console
+  const redirectUri = 'https://auth.expo.io/@jp-69/intelligent-lrt-management';
+  console.log('Using redirect URI:', redirectUri);
 
   // Log all auth configuration - helpful for debugging
   console.log('Auth configuration:', { 
@@ -105,14 +106,30 @@ export const getGoogleUserInfo = async (response) => {
       email: googleData.email,
       name: googleData.name || googleData.email.split('@')[0],
       picture: googleData.picture,
-      role: 'user',
+      role: 'user', // Default role
     };
     
-    // Set specific roles for known emails
-    if (userData.email === 'jayanmihisara8@gmail.com') {
+    // Role assignment logic based on email
+    // Super Admin emails
+    const superAdminEmails = [
+      'jayanmihisara8@gmail.com',
+      'superadmin@lrt.com',
+    ];
+    
+    // Admin emails
+    const adminEmails = [
+      'jayanperera0609@gmail.com',
+      'admin@lrt.com',
+    ];
+    
+    if (superAdminEmails.includes(userData.email.toLowerCase())) {
       userData.role = 'superadmin';
-    } else if (userData.email === 'jayanperera0609@gmail.com') {
+      console.log('⭐ Super Admin access granted');
+    } else if (adminEmails.includes(userData.email.toLowerCase())) {
       userData.role = 'admin';
+      console.log('🔑 Admin access granted');
+    } else {
+      console.log('👤 Regular user access granted');
     }
     
     console.log(`Google auth successful - User ${userData.email} with role ${userData.role}`);

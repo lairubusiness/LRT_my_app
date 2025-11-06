@@ -12,9 +12,12 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { getApiBaseUrl } from '../../config/apiConfig';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../redux/slices/authSlice';
 
 const AvailableTrainsScreen = ({ navigation }) => {
-  const { colors } = useTheme();
+  const { colors, isDarkMode, toggleTheme } = useTheme();
+  const dispatch = useDispatch();
   const [trains, setTrains] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -194,13 +197,24 @@ const AvailableTrainsScreen = ({ navigation }) => {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.surface }]}>
-        <Text style={[styles.title, { color: colors.text }]}>Available Trains</Text>
-        <TouchableOpacity 
-          style={styles.filterButton}
-          onPress={() => setShowFilters(!showFilters)}
-        >
-          <Ionicons name="filter" size={24} color={colors.primary} />
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </TouchableOpacity>
+        <Text style={[styles.title, { color: colors.text }]}>Available Trains</Text>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity onPress={toggleTheme} style={styles.iconButton}>
+            <Ionicons name={isDarkMode ? "sunny-outline" : "moon-outline"} size={24} color={colors.text} />
+          </TouchableOpacity>
+          <TouchableOpacity 
+            style={styles.iconButton}
+            onPress={() => setShowFilters(!showFilters)}
+          >
+            <Ionicons name="filter" size={24} color={colors.primary} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => dispatch(logout())} style={styles.iconButton}>
+            <Ionicons name="log-out-outline" size={24} color={colors.text} />
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Date Selector */}
@@ -216,7 +230,7 @@ const AvailableTrainsScreen = ({ navigation }) => {
 
       {/* Search and Filters */}
       <View style={[styles.searchContainer, { backgroundColor: colors.surface }]}>
-        <View style={styles.searchBox}>
+        <View style={[styles.searchBox, { backgroundColor: colors.background }]}>
           <Ionicons name="search" size={20} color={colors.placeholder} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -237,6 +251,7 @@ const AvailableTrainsScreen = ({ navigation }) => {
                     key={index}
                     style={[
                       styles.stationChip,
+                      { backgroundColor: colors.background },
                       selectedFrom === station && { backgroundColor: colors.primary }
                     ]}
                     onPress={() => setSelectedFrom(selectedFrom === station ? '' : station)}
@@ -259,6 +274,7 @@ const AvailableTrainsScreen = ({ navigation }) => {
                     key={index}
                     style={[
                       styles.stationChip,
+                      { backgroundColor: colors.background },
                       selectedTo === station && { backgroundColor: colors.primary }
                     ]}
                     onPress={() => setSelectedTo(selectedTo === station ? '' : station)}
@@ -390,9 +406,22 @@ const styles = StyleSheet.create({
     padding: 20,
     paddingTop: 40,
   },
+  backButton: {
+    padding: 8,
+  },
   title: {
-    fontSize: 28,
+    fontSize: 20,
     fontWeight: 'bold',
+    flex: 1,
+    marginLeft: 12,
+  },
+  headerButtons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  iconButton: {
+    padding: 8,
+    marginLeft: 4,
   },
   filterButton: {
     padding: 8,
@@ -404,7 +433,6 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,

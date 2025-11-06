@@ -426,20 +426,6 @@ const AdminTrackingScreen = () => {
               >
                 <Ionicons name={isTracking ? "stop-circle" : "location"} size={28} color="#fff" />
               </TouchableOpacity>
-              
-              <TouchableOpacity
-                style={[styles.floatingButton, { backgroundColor: '#f39c12' }]}
-                onPress={() => updateTrainStatus(selectedTrain.id, 'On Time')}
-              >
-                <Ionicons name="checkmark-circle" size={28} color="#fff" />
-              </TouchableOpacity>
-              
-              <TouchableOpacity
-                style={[styles.floatingButton, { backgroundColor: '#e74c3c' }]}
-                onPress={() => updateTrainStatus(selectedTrain.id, 'Delayed')}
-              >
-                <Ionicons name="alert-circle" size={28} color="#fff" />
-              </TouchableOpacity>
 
               <TouchableOpacity
                 style={[styles.floatingButton, { backgroundColor: '#3498db' }]}
@@ -452,7 +438,11 @@ const AdminTrackingScreen = () => {
 
           {/* Floating Train Info Panel */}
           {selectedTrain && (
-            <View style={[styles.floatingInfoPanel, { backgroundColor: isDarkMode ? colors.cardDark : '#fff' }]}>
+            <View style={[styles.floatingInfoPanel, { 
+              backgroundColor: isDarkMode ? '#2c3e50' : '#fff',
+              borderColor: isDarkMode ? '#3498db' : '#e0e0e0',
+              borderWidth: isDarkMode ? 2 : 1
+            }]}>
               <View style={styles.trainInfoHeader}>
                 <Ionicons name="train" size={24} color={colors.primary} />
                 <Text style={[styles.trainInfoTitle, { color: isDarkMode ? colors.textLight : colors.textDark }]}>
@@ -1040,11 +1030,11 @@ const createStyles = (colors, isDarkMode) => StyleSheet.create({
     zIndex: 10,
     padding: 20,
     borderRadius: 16,
-    elevation: 6,
+    elevation: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
   },
   trainInfoHeader: {
     flexDirection: 'row',

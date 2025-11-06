@@ -20,11 +20,9 @@ const SimpleMap = ({
     longitudeDelta: 0.1,
   });
 
-  // Animation values for legend and controls
+  // Animation values for legend
   const legendOpacity = useRef(new Animated.Value(1)).current;
-  const controlsOpacity = useRef(new Animated.Value(0)).current;
   const [showLegend, setShowLegend] = useState(true);
-  const [showControls, setShowControls] = useState(false);
 
   // Auto-hide legend after 5 seconds
   useEffect(() => {
@@ -35,18 +33,11 @@ const SimpleMap = ({
         useNativeDriver: true,
       }).start(() => {
         setShowLegend(false);
-        // Show controls after legend hides
-        setShowControls(true);
-        Animated.timing(controlsOpacity, {
-          toValue: 1,
-          duration: 300,
-          useNativeDriver: true,
-        }).start();
-      }, [controlsOpacity, legendOpacity]);
+      });
     }, 5000);
 
     return () => clearTimeout(timer);
-  }, [controlsOpacity, legendOpacity]);
+  }, [legendOpacity]);
 
   // Debug logging
   useEffect(() => {
@@ -315,13 +306,6 @@ const SimpleMap = ({
         </Animated.View>
       )}
 
-      {/* Animated Controls */}
-      {showControls && (
-        <Animated.View style={[styles.controls, { opacity: controlsOpacity }]}>
-          <Text style={styles.controlsTitle}>Train Controls</Text>
-          <Text style={styles.controlsSubtitle}>Select a train to manage</Text>
-        </Animated.View>
-      )}
     </View>
   );
 };
@@ -510,33 +494,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: '#555',
     fontStyle: 'italic',
-  },
-  controls: {
-    position: 'absolute',
-    top: 20,
-    left: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
-    padding: 15,
-    borderRadius: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    elevation: 8,
-    borderWidth: 2,
-    borderColor: '#333',
-  },
-  controlsTitle: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    color: '#333',
-    textAlign: 'center',
-    marginBottom: 5,
-  },
-  controlsSubtitle: {
-    fontSize: 10,
-    color: '#555',
-    textAlign: 'center',
   },
 });
 

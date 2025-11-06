@@ -14,6 +14,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useSelector } from 'react-redux';
 import { selectUser } from '../../redux/slices/authSlice';
 import { getServerBaseUrl } from '../../config/apiConfig';
+import FloatingChatButton from '../../components/FloatingChatButton';
 
 const UserDashboardScreen = () => {
   const { isDarkMode, colors } = useTheme();
@@ -108,33 +109,37 @@ const UserDashboardScreen = () => {
   };
 
   return (
-    <ScrollView
-      style={styles.container}
-      contentContainerStyle={styles.contentContainer}
-    >
-      <View style={styles.header}>
-        <Text style={styles.title}>Hello, {user?.name || 'User'}!</Text>
-        <Text style={styles.subtitle}>Ready for your next journey?</Text>
-      </View>
+    <View style={{ flex: 1 }}>
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.contentContainer}
+      >
+        <View style={styles.header}>
+          <Text style={styles.title}>Hello, {user?.name || 'User'}!</Text>
+          <Text style={styles.subtitle}>Ready for your next journey?</Text>
+        </View>
 
-      <View style={styles.menuContainer}>
-        {menuItems.map((item) => (
-          <TouchableOpacity
-            key={item.title}
-            style={[styles.menuItem, { borderLeftColor: item.color }]}
-            onPress={() => navigation.navigate(item.screen)}
-          >
-            <Ionicons name={item.icon} size={32} color={item.color} />
-            <Text style={styles.menuItemText}>{item.title}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+        <View style={styles.menuContainer}>
+          {menuItems.map((item) => (
+            <TouchableOpacity
+              key={item.title}
+              style={[styles.menuItem, { borderLeftColor: item.color }]}
+              onPress={() => navigation.navigate(item.screen)}
+            >
+              <Ionicons name={item.icon} size={32} color={item.color} />
+              <Text style={styles.menuItemText}>{item.title}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Recent Notices</Text>
-        {renderNotices()}
-      </View>
-    </ScrollView>
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Recent Notices</Text>
+          {renderNotices()}
+        </View>
+      </ScrollView>
+      
+      <FloatingChatButton onPress={() => navigation.navigate('ChatBot')} />
+    </View>
   );
 };
 

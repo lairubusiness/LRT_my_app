@@ -254,6 +254,7 @@ const UserNoticesScreen = () => {
         <TouchableOpacity
           style={[
             styles.tab,
+            { backgroundColor: colors.surface },
             activeTab === 'notices' && { backgroundColor: colors.primary }
           ]}
           onPress={() => setActiveTab('notices')}
@@ -273,6 +274,7 @@ const UserNoticesScreen = () => {
         <TouchableOpacity
           style={[
             styles.tab,
+            { backgroundColor: colors.surface },
             activeTab === 'schedules' && { backgroundColor: colors.primary }
           ]}
           onPress={() => setActiveTab('schedules')}
@@ -297,6 +299,7 @@ const UserNoticesScreen = () => {
             <TouchableOpacity
               style={[
                 styles.filterButton,
+                { backgroundColor: colors.surface, borderColor: colors.border },
                 filterType === 'all' && { backgroundColor: colors.primary }
               ]}
               onPress={() => setFilterType('all')}
@@ -311,6 +314,7 @@ const UserNoticesScreen = () => {
             <TouchableOpacity
               style={[
                 styles.filterButton,
+                { backgroundColor: colors.surface, borderColor: '#FF9800' },
                 filterType === 'delays' && { backgroundColor: '#FF9800' }
               ]}
               onPress={() => setFilterType('delays')}
@@ -325,6 +329,7 @@ const UserNoticesScreen = () => {
             <TouchableOpacity
               style={[
                 styles.filterButton,
+                { backgroundColor: colors.surface, borderColor: '#FF5722' },
                 filterType === 'emergencies' && { backgroundColor: '#FF5722' }
               ]}
               onPress={() => setFilterType('emergencies')}
@@ -424,7 +429,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 12,
     borderRadius: 8,
-    backgroundColor: '#f5f5f5',
     gap: 8,
   },
   tabText: {
@@ -441,7 +445,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginRight: 8,
     borderWidth: 1,
-    borderColor: '#e0e0e0',
   },
   filterText: {
     fontSize: 12,

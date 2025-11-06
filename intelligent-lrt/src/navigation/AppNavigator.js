@@ -23,6 +23,7 @@ import UserSchedulesScreen from '../screens/user/UserSchedulesScreen';
 import DelayPredictionScreen from '../screens/user/DelayPredictionScreen';
 import AvailableTrainsScreen from '../screens/user/AvailableTrainsScreen';
 import BookTicketScreen from '../screens/user/BookTicketScreen';
+import ChatBotScreen from '../screens/user/ChatBotScreen';
 
 // Admin Screens
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
@@ -88,6 +89,26 @@ const UserStackNavigator = () => {
       <Stack.Screen name="UserTabs" component={UserTabNavigator} />
       <Stack.Screen name="AvailableTrains" component={AvailableTrainsScreen} />
       <Stack.Screen name="BookTicket" component={BookTicketScreen} />
+      <Stack.Screen 
+        name="ChatBot" 
+        component={ChatBotScreen} 
+        options={{ 
+          headerShown: true,
+          headerTitle: () => <HeaderTitle title="LRT Assistant" isDarkMode={isDarkMode} />,
+          headerStyle: { backgroundColor: isDarkMode ? '#121212' : '#FFF' },
+          headerTintColor: isDarkMode ? '#FFF' : '#000',
+        }} 
+      />
+      <Stack.Screen 
+        name="DelayPrediction" 
+        component={DelayPredictionScreen} 
+        options={{ 
+          headerShown: true,
+          headerTitle: () => <HeaderTitle title="Delay Prediction" isDarkMode={isDarkMode} />,
+          headerStyle: { backgroundColor: isDarkMode ? '#121212' : '#FFF' },
+          headerTintColor: isDarkMode ? '#FFF' : '#000',
+        }} 
+      />
     </Stack.Navigator>
   );
 };
@@ -172,6 +193,25 @@ const AdminTabNavigator = () => {
   );
 };
 
+const AdminStackNavigator = () => {
+  const { isDarkMode } = useTheme();
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="AdminTabs" component={AdminTabNavigator} />
+      <Stack.Screen 
+        name="AdminTracking" 
+        component={AdminTrackingScreen} 
+        options={{ 
+          headerShown: true,
+          headerTitle: () => <HeaderTitle title="Train Tracking" isDarkMode={isDarkMode} />,
+          headerStyle: { backgroundColor: isDarkMode ? '#121212' : '#FFF' },
+          headerTintColor: isDarkMode ? '#FFF' : '#000',
+        }} 
+      />
+    </Stack.Navigator>
+  );
+};
+
 const SuperAdminTabNavigator = () => {
   const { isDarkMode } = useTheme();
   
@@ -232,7 +272,7 @@ const MainStack = () => {
   try {
     switch (role) {
       case 'user': return <UserStackNavigator />;
-      case 'admin': return <AdminTabNavigator />;
+      case 'admin': return <AdminStackNavigator />;
       case 'superadmin': return <SuperAdminTabNavigator />;
       default: return null; // Or a fallback screen
     }
